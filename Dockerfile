@@ -52,5 +52,9 @@ COPY httpd.conf .
 # NOTE: Commented out since this will also copy the .config file
 # COPY . .
 
+# httpd is PID 1 and installs no TERM handler, so `docker stop` would wait out its
+# timeout and SIGKILL anyway. It holds no state: kill it straight away.
+STOPSIGNAL SIGKILL
+
 # Run busybox httpd
 CMD ["/busybox-httpd", "-f", "-v", "-p", "3000"]

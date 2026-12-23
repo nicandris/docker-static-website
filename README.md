@@ -3,7 +3,7 @@
 > [!NOTE]
 > This is just a fork of [lipanski/docker-static-website](https://github.com/lipanski/docker-static-website) with updated libraries (BusyBox 1.38.0, latest Alpine build image, current GitHub Actions) and a checksum-verified BusyBox download. Images are published to GitHub Container Registry as `ghcr.io/nicandris/docker-static-website`, not Docker Hub. All credit for the original project goes to [@lipanski](https://github.com/lipanski).
 
-A very small Docker image (~80KB) to run any static website, based on the [BusyBox httpd](https://www.busybox.net/) static file server.
+A very small Docker image (~110KB) to run any static website, based on the [BusyBox httpd](https://www.busybox.net/) static file server.
 
 For more details, check out [my article](https://lipanski.com/posts/smallest-docker-image-static-website).
 
@@ -45,7 +45,7 @@ COPY . .
 CMD ["/busybox-httpd", "-f", "-v", "-p", "3000"]
 ```
 
-**NOTE:** Sending a `TERM` signal to your TTY running the container won't get propagated due to how busybox is built. Instead you can call `docker stop` (or `docker kill` if can't wait 15 seconds). Alternatively you can run the container with `docker run -it --rm --init` which will propagate signals to the process correctly.
+**NOTE:** Sending a `TERM` signal to your TTY running the container won't get propagated due to how busybox is built. Instead you can call `docker stop` (immediate: the image sets `STOPSIGNAL SIGKILL`). Alternatively you can run the container with `docker run -it --rm --init` which will propagate signals to the process correctly.
 
 ## FAQ
 
